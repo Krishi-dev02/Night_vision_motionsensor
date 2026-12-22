@@ -1,9 +1,47 @@
-# Night_vision_motionsensor
-Accurate OpenCV motion detector – MOG2 background subtraction, ignores shadows/noise, night-vision tint + audible alerts
-Note this is only for mac os and linux users to operate this --
-Linux/macOS alternative (uncomment + pip install playsound + beep.wav file)
-from playsound import playsound
-def beep():
-playsound("beep.wav")
+# Night Vision Motion Sensor
 
-# Globals
+An accurate OpenCV motion detector with a night-vision look: MOG2 background subtraction, shadow/noise rejection, a green night-vision tint, and audible alerts when motion is detected.
+
+## Features
+
+- **MOG2 background subtraction** for reliable motion detection
+- Ignores shadows and camera noise (fewer false alarms)
+- Night-vision style tinted feed
+- Audible beep alert on motion (macOS / Linux)
+
+## Requirements
+
+- Python 3
+- A webcam
+- OpenCV and NumPy
+
+## Run it
+
+```bash
+pip install opencv-python numpy
+python nght_vsn.py
+```
+
+### Sound on Linux / macOS
+
+The alert beep uses `playsound` on Linux/macOS:
+
+```bash
+pip install playsound
+# place a beep.wav file next to nght_vsn.py
+```
+
+```python
+from playsound import playsound
+
+def beep():
+    playsound("beep.wav")
+```
+
+## How it works
+
+Each webcam frame is fed through OpenCV's MOG2 background subtractor, which models the static scene and flags pixels that move. Shadow detection and morphological cleanup remove noise, contours above a size threshold trigger the alert, and the frame is tinted green for the night-vision effect.
+
+## Author
+
+Built by [Krishi](https://github.com/Krishi-dev02).
