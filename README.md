@@ -45,3 +45,7 @@ Each webcam frame is fed through OpenCV's MOG2 background subtractor, which mode
 ## Author
 
 Built by [Krishi](https://github.com/Krishi-dev02).
+
+## Educational use
+
+A learning project for OpenCV motion detection. Point the camera only at spaces you own or have permission to monitor.
